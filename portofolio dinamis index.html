@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haytsam Suchandra Wiranegara — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A192F;
+    --bg-alt:#112240;
+    --accent:#C9A227;
+    --accent-bright:#FFD700;
+    --text:#E6F1FF;
+    --text-dim:#8892B0;
+    --border: rgba(200,162,39,0.18);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--bg);}
+
+  /* ---------- Editor-tab navbar ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--border);
+  }
+  .titlebar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 20px;
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.red{background:#ff5f56;} .dot.yellow{background:#ffbd2e;} .dot.green{background:#27c93f;}
+  .titlebar-name{
+    margin-left:14px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  }
+  nav{
+    display:flex; overflow-x:auto;
+  }
+  nav a{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    text-decoration:none;
+    padding:12px 20px;
+    border-right:1px solid var(--border);
+    white-space:nowrap;
+    position:relative;
+    transition:color .2s, background .2s;
+  }
+  nav a:hover{color:var(--text); background:rgba(255,255,255,0.02);}
+  nav a.active{color:var(--accent-bright);}
+  nav a.active::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--accent-bright);
+  }
+
+  section{padding:90px 8vw;}
+  .container{max-width:1080px; margin:0 auto;}
+
+  /* ---------- Hero / terminal ---------- */
+  #hero{
+    min-height:88vh; display:flex; align-items:center;
+    padding-top:60px;
+  }
+  .terminal{
+    width:100%; max-width:720px;
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.45);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; background:rgba(255,255,255,0.02);
+    border-bottom:1px solid var(--border);
+  }
+  .terminal-bar span{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:10px;}
+  .terminal-body{
+    padding:28px 26px 34px;
+    font-family:var(--mono);
+    font-size:15px;
+  }
+  .terminal-body .line{margin-bottom:6px; color:var(--text-dim);}
+  .kw{color:#569CD6;}
+  .prop{color:#9CDCFE;}
+  .str{color:var(--accent-bright);}
+  .punc{color:var(--text-dim);}
+  #typed-role{color:var(--accent-bright);}
+  .cursor{display:inline-block; width:8px; background:var(--accent-bright); animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-name{
+    font-family:var(--sans); font-weight:800; font-size:clamp(28px,4vw,42px);
+    margin-top:22px; color:var(--text); letter-spacing:-0.5px;
+  }
+  .hero-cta{
+    margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono); font-size:13.5px; padding:12px 22px;
+    border-radius:6px; text-decoration:none; cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+    border:1px solid var(--accent);
+    display:inline-block;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--accent); color:var(--bg); font-weight:600;}
+  .btn-primary:hover{box-shadow:0 8px 24px rgba(201,162,39,0.35);}
+  .btn-ghost{color:var(--accent-bright); background:transparent;}
+  .btn-ghost:hover{background:rgba(201,162,39,0.08);}
+
+  /* ---------- Section headings ---------- */
+  .eyebrow{
+    font-family:var(--mono); color:var(--accent); font-size:13px;
+    display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .eyebrow::before{content:'//'; color:var(--text-dim);}
+  h2.section-title{
+    font-family:var(--sans); font-size:clamp(24px,3vw,32px); font-weight:800; margin-bottom:36px;
+  }
+
+  /* ---------- About ---------- */
+  #about .about-grid{
+    display:grid; grid-template-columns:1fr 1.4fr; gap:50px; align-items:start;
+  }
+  .file-card{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:10px;
+    padding:22px; font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .file-card .fc-title{color:var(--text); font-weight:600; margin-bottom:12px;}
+  .file-card ul{list-style:none;}
+  .file-card li{margin-bottom:8px; padding-left:18px; position:relative;}
+  .file-card li::before{content:'▸'; position:absolute; left:0; color:var(--accent);}
+  #about-text{color:var(--text-dim); font-size:16px;}
+  #about-text p{margin-bottom:16px;}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px;
+  }
+  .project-card{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:10px;
+    padding:24px; transition:transform .2s, border-color .2s;
+    position:relative;
+  }
+  .project-card:hover{transform:translateY(-4px); border-color:var(--accent);}
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .project-title{font-weight:700; font-size:17px;}
+  .project-ext{font-family:var(--mono); font-size:11px; color:var(--accent); border:1px solid var(--border); padding:2px 8px; border-radius:4px;}
+  .project-desc{color:var(--text-dim); font-size:14px; margin:12px 0 16px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .tag{font-family:var(--mono); font-size:11px; color:var(--text-dim); background:rgba(255,255,255,0.03); padding:4px 9px; border-radius:5px;}
+  .project-link{font-family:var(--mono); font-size:13px; color:var(--accent-bright); text-decoration:none;}
+  .project-link:hover{text-decoration:underline;}
+  .project-remove{
+    position:absolute; top:14px; right:14px; background:none; border:none;
+    color:#ff5f56; font-family:var(--mono); cursor:pointer; font-size:16px; display:none;
+  }
+  .edit-on .project-remove{display:block;}
+  .add-project-card{
+    border:1px dashed var(--border); border-radius:10px; display:none;
+    align-items:center; justify-content:center; color:var(--text-dim);
+    font-family:var(--mono); cursor:pointer; min-height:140px; font-size:14px;
+  }
+  .edit-on .add-project-card{display:flex;}
+  .add-project-card:hover{border-color:var(--accent); color:var(--accent-bright);}
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+  }
+  form{display:flex; flex-direction:column; gap:16px;}
+  label{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:6px; display:block;}
+  input, textarea{
+    width:100%; background:var(--bg-alt); border:1px solid var(--border); border-radius:6px;
+    padding:12px 14px; color:var(--text); font-family:var(--sans); font-size:14px;
+    outline:none; transition:border-color .2s;
+  }
+  input:focus, textarea:focus{border-color:var(--accent);}
+  textarea{resize:vertical; min-height:110px;}
+  #form-status{font-family:var(--mono); font-size:13px; color:var(--accent-bright); min-height:18px;}
+  .contact-info .fc-row{display:flex; gap:12px; margin-bottom:14px; font-family:var(--mono); font-size:14px; color:var(--text-dim);}
+  .contact-info .fc-row b{color:var(--text); min-width:70px; display:inline-block;}
+
+  footer{
+    text-align:center; padding:30px; font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border-top:1px solid var(--border);
+  }
+
+  /* ---------- Editable state ---------- */
+  [contenteditable="true"]{outline:1px dashed var(--accent); border-radius:4px; padding:2px 4px;}
+
+  /* ---------- Admin toggle ---------- */
+  #admin-toggle{
+    position:fixed; bottom:22px; right:22px; z-index:200;
+    background:var(--bg-alt); border:1px solid var(--accent); color:var(--accent-bright);
+    font-family:var(--mono); font-size:12px; padding:11px 16px; border-radius:30px;
+    cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  }
+  #save-bar{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--accent); color:var(--bg); font-family:var(--mono); font-weight:600;
+    font-size:13px; padding:12px 22px; border-radius:30px; display:none; gap:14px;
+    align-items:center; z-index:200; box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  }
+  #save-bar button{
+    background:var(--bg); color:var(--accent-bright); border:none; padding:6px 14px;
+    border-radius:20px; font-family:var(--mono); font-size:12px; cursor:pointer;
+  }
+  .edit-on #save-bar{display:flex;}
+
+  @media(max-width:800px){
+    #about .about-grid, .contact-wrap{grid-template-columns:1fr;}
+    section{padding:70px 6vw;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="titlebar">
+    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+    <span class="titlebar-name">haytsam-portofolio — main.js</span>
+  </div>
+  <nav>
+    <a href="#hero" class="active">index.js</a>
+    <a href="#about">about.js</a>
+    <a href="#projects">projects.js</a>
+    <a href="#contact">contact.js</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="container">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <span>zsh — intro.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="kw">const</span> <span class="prop">developer</span> <span class="punc">=</span> <span class="punc">{</span></div>
+        <div class="line" style="padding-left:20px;"><span class="prop">name</span><span class="punc">:</span> <span class="str">"Haytsam Suchandra Wiranegara"</span><span class="punc">,</span></div>
+        <div class="line" style="padding-left:20px;"><span class="prop">role</span><span class="punc">:</span> <span class="str">"<span id="typed-role"></span><span class="cursor">&nbsp;</span>"</span></div>
+        <div class="line"><span class="punc">}</span><span class="punc">;</span></div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+      <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="eyebrow">tentang</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="file-card">
+        <div class="fc-title">profile.json</div>
+        <ul>
+          <li>Status: Pelajar &amp; Web Developer</li>
+          <li>Stack: HTML, CSS, JavaScript</li>
+          <li>Fokus: Frontend Development</li>
+          <li>Lokasi: Indonesia</li>
+        </ul>
+      </div>
+      <div id="about-text">
+        <p contenteditable="false" data-key="about-p1">Halo! Saya Haytsam, seorang pelajar sekaligus web developer yang senang membangun antarmuka web yang rapi dan fungsional. Saya suka mengeksplorasi cara kerja web dari HTML dasar sampai interaksi JavaScript yang lebih kompleks.</p>
+        <p contenteditable="false" data-key="about-p2">Portofolio ini sendiri adalah tempat saya belajar sambil praktik — setiap bagian di sini, mulai dari daftar proyek sampai pesan yang masuk, tersimpan dan bisa diperbarui langsung tanpa mengubah kode.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="eyebrow">proyek</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">kontak</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-wrap">
+      <form id="contact-form">
+        <div>
+          <label for="c-name">Nama</label>
+          <input id="c-name" required>
+        </div>
+        <div>
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" required>
+        </div>
+        <div>
+          <label for="c-msg">Pesan</label>
+          <textarea id="c-msg" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Kirim Pesan</button>
+        <div id="form-status"></div>
+      </form>
+      <div class="contact-info">
+        <div class="fc-row"><b>Email</b> haytsam@example.com</div>
+        <div class="fc-row"><b>GitHub</b> github.com/haytsam</div>
+        <div class="fc-row"><b>LinkedIn</b> linkedin.com/in/haytsam</div>
+        <div id="messages-box" style="margin-top:22px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Haytsam Suchandra Wiranegara — built with HTML, CSS &amp; JS</footer>
+
+<button id="admin-toggle">🔒 Mode Edit</button>
+<div id="save-bar">
+  Mode edit aktif — perubahan terlihat oleh semua pengunjung
+  <button id="save-btn">Simpan</button>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------------- typing effect ---------------- */
+const roles = ["Frontend Developer", "Web Enthusiast", "Lifelong Learner"];
+let ri = 0, ci = 0, deleting = false;
+const roleEl = document.getElementById('typed-role');
+function typeLoop(){
+  const word = roles[ri];
+  roleEl.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+  if(!deleting && ci === word.length + 1){ deleting = true; setTimeout(typeLoop, 1200); return; }
+  if(deleting && ci < 0){ deleting = false; ri = (ri+1) % roles.length; ci = 0; }
+  setTimeout(typeLoop, deleting ? 45 : 90);
+}
+typeLoop();
+
+/* ---------------- nav active state ---------------- */
+const navLinks = document.querySelectorAll('nav a');
+const sections = [...navLinks].map(l => document.querySelector(l.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  let idx = 0;
+  sections.forEach((s,i) => { if(window.scrollY >= s.offsetTop - 120) idx = i; });
+  navLinks.forEach(l => l.classList.remove('active'));
+  navLinks[idx].classList.add('active');
+});
+
+/* ---------------- default data ---------------- */
+const defaultProjects = [
+  {ext:'.html', title:'Landing Page UMKM', desc:'Halaman promosi produk lokal, responsif dan ringan.', tags:['HTML','CSS','JS'], link:'#'},
+  {ext:'.js', title:'To-Do List App', desc:'Aplikasi daftar tugas dengan penyimpanan lokal.', tags:['JavaScript','LocalStorage'], link:'#'},
+  {ext:'.css', title:'Landing Page Kreatif', desc:'Eksperimen animasi CSS dan layout grid.', tags:['CSS','Animation'], link:'#'},
+];
+const defaultAbout = {
+  'about-p1': document.querySelector('[data-key="about-p1"]').textContent,
+  'about-p2': document.querySelector('[data-key="about-p2"]').textContent,
+};
+
+let state = { projects: JSON.parse(JSON.stringify(defaultProjects)), about: {...defaultAbout} };
+let editMode = false;
+
+/* ---------------- storage helpers ---------------- */
+async function loadState(){
+  try{
+    const res = await window.storage.get('portfolio-content', true);
+    if(res && res.value){ state = JSON.parse(res.value); }
+  }catch(e){ /* belum ada data tersimpan — pakai default */ }
+  render();
+}
+async function saveState(){
+  try{
+    await window.storage.set('portfolio-content', JSON.stringify(state), true);
+    setStatus('Tersimpan ✓');
+  }catch(e){ setStatus('Gagal menyimpan'); }
+}
+function setStatus(msg){
+  const bar = document.getElementById('save-bar');
+  bar.firstChild.textContent = msg;
+  setTimeout(()=> bar.firstChild.textContent = 'Mode edit aktif — perubahan terlihat oleh semua pengunjung', 1800);
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  document.querySelector('[data-key="about-p1"]').textContent = state.about['about-p1'];
+  document.querySelector('[data-key="about-p2"]').textContent = state.about['about-p2'];
+
+  const grid = document.getElementById('projects-grid');
+  grid.innerHTML = '';
+  state.projects.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.innerHTML = `
+      <button class="project-remove" data-i="${i}" title="Hapus proyek">✕</button>
+      <div class="project-head">
+        <div class="project-title" contenteditable="${editMode}" data-field="title" data-i="${i}">${p.title}</div>
+        <div class="project-ext">${p.ext}</div>
+      </div>
+      <div class="project-desc" contenteditable="${editMode}" data-field="desc" data-i="${i}">${p.desc}</div>
+      <div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <a class="project-link" href="${p.link}" target="_blank" rel="noopener">Lihat detail →</a>
+    `;
+    grid.appendChild(card);
+  });
+  const addCard = document.createElement('div');
+  addCard.className = 'add-project-card';
+  addCard.textContent = '+ Tambah Proyek';
+  addCard.onclick = () => {
+    state.projects.push({ext:'.js', title:'Proyek Baru', desc:'Deskripsi proyek…', tags:['Tag'], link:'#'});
+    render();
+  };
+  grid.appendChild(addCard);
+
+  document.querySelectorAll('.project-remove').forEach(btn=>{
+    btn.onclick = () => { state.projects.splice(+btn.dataset.i, 1); render(); };
+  });
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    el.oninput = () => { state.projects[+el.dataset.i][el.dataset.field] = el.textContent; };
+  });
+}
+
+/* ---------------- admin / edit mode ---------------- */
+document.getElementById('admin-toggle').addEventListener('click', () => {
+  if(!editMode){
+    const pw = prompt('Masukkan password admin untuk mode edit:');
+    if(pw !== 'haytsam2026'){ if(pw !== null) alert('Password salah.'); return; }
+  }
+  editMode = !editMode;
+  document.body.classList.toggle('edit-on', editMode);
+  document.getElementById('admin-toggle').textContent = editMode ? '✎ Mode Edit Aktif' : '🔒 Mode Edit';
+  document.querySelectorAll('#about-text p').forEach(p => p.setAttribute('contenteditable', editMode));
+  render();
+});
+document.querySelectorAll('#about-text p').forEach(p=>{
+  p.oninput = () => { state.about[p.dataset.key] = p.textContent; };
+});
+document.getElementById('save-btn').addEventListener('click', saveState);
+
+/* ---------------- contact form ---------------- */
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  const statusEl = document.getElementById('form-status');
+  try{
+    const key = 'msg-' + Date.now();
+    await window.storage.set(key, JSON.stringify({name, email, msg, date: new Date().toISOString()}), true);
+    statusEl.textContent = 'Pesan terkirim, terima kasih!';
+    e.target.reset();
+  }catch(err){
+    statusEl.textContent = 'Gagal mengirim pesan, coba lagi.';
+  }
+});
+
+loadState();
+</script>
+</body>
+</html>
